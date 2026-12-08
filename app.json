@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "bsm447-odev-B231210098",
+    "name": "Tarihte Ölümler",
     "slug": "bsm447-odev-B231210098",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -10,8 +10,9 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.b231210098.tarihteolumler",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#1E293B",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
