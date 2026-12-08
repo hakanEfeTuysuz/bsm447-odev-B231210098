@@ -25,9 +25,9 @@ Run lint and typecheck before declaring any task done.
 
 ## Navigation & Routing
 
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
-- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
-- Docs: https://docs.expo.dev/router/introduction.md
+- Do NOT use Expo Router. The BSM447 assignment requires **React Navigation**: a Bottom Tab Navigator (Liste, Kaydedilenler) inside a Stack Navigator (Detay opens on top).
+- The Detay screen receives the record via `route.params` (no global state for passing it).
+- Docs: https://reactnavigation.org/docs/getting-started
 
 ## Building with EAS
 
