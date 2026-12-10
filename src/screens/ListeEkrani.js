@@ -1,38 +1,89 @@
-import { Button, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import {
+  ActivityIndicator,
+  FlatList,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
-// Navigasyonu denemek için geçici örnek kayıt (yarın API verisiyle değişecek)
-const ORNEK_KAYIT = { year: 1980, text: 'Örnek kişi, örnek açıklama' };
+import { olumleriGetir } from '../api/vikipedi';
 
-// Liste ekranı: Vikipedi'den bugünün ölümler listesini gösterecek.
+// Liste ekranı: Vikipedi'den bugün ölmüş kişileri çekip listeler.
 export default function ListeEkrani({ navigation }) {
+  const [kayitlar, setKayitlar] = useState([]);
+  const [yukleniyor, setYukleniyor] = useState(true);
+  const [hata, setHata] = useState(null);
+
+  // Ekran ilk açıldığında veriyi bir kez çek ([] = yalnızca ilk açılışta)
+  useEffect(() => {
+    olumleriGetir()
+      .then((veri) => setKayitlar(veri))
+      .catch((e) => setHata(e.message))
+      .finally(() => setYukleniyor(false));
+  }, []);
+
+  if (yukleniyor) {
+    return (
+      <View style={styles.orta}>
+        <ActivityIndicator size="large" />
+      </View>
+    );
+  }
+
+  if (hata) {
+    return (
+      <View style={styles.orta}>
+        <Text style={styles.hata}>Veri alınamadı: {hata}</Text>
+      </View>
+    );
+  }
+
   return (
-    <View style={styles.kapsayici}>
-      <Text style={styles.baslik}>Liste</Text>
-      <Text style={styles.aciklama}>Bugün ölen kişiler burada listelenecek.</Text>
-      <Button
-        title="Örnek detayı aç"
-        onPress={() => navigation.navigate('Detay', { kayit: ORNEK_KAYIT })}
-      />
-    </View>
+    <FlatList
+      data={kayitlar}
+      // Her satırın benzersiz anahtarı: yıl + metin (konu kartındaki "Anahtar")
+      keyExtractor={(kayit) => `${kayit.year}-${kayit.text}`}
+      renderItem={({ item }) => (
+        <Pressable
+          style={styles.satir}
+          onPress={() => navigation.navigate('Detay', { kayit: item })}
+        >
+          <Text style={styles.yil}>{item.year}</Text>
+          <Text style={styles.metin}>{item.text}</Text>
+        </Pressable>
+      )}
+    />
   );
 }
 
 const styles = StyleSheet.create({
-  kapsayici: {
+  orta: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     padding: 16,
+  },
+  hata: {
+    color: '#b91c1c',
+    textAlign: 'center',
+  },
+  satir: {
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#ddd',
     backgroundColor: '#fff',
   },
-  baslik: {
-    fontSize: 22,
+  yil: {
+    fontSize: 16,
     fontWeight: 'bold',
-    marginBottom: 8,
+    color: '#b91c1c',
   },
-  aciklama: {
-    color: '#555',
-    textAlign: 'center',
-    marginBottom: 16,
+  metin: {
+    fontSize: 15,
+    color: '#333',
+    marginTop: 2,
   },
 });
