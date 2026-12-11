@@ -11,6 +11,12 @@ import {
 
 import { olumleriGetir } from '../api/vikipedi';
 
+// Ölüm yılından bu yana geçen süreyi yazar. Örnek: 2024 → "2 yıl önce"
+function kacYilOnce(yil) {
+  const fark = new Date().getFullYear() - yil;
+  return fark === 0 ? 'Bu yıl' : `${fark} yıl önce`;
+}
+
 // Liste ekranı: Vikipedi'den bugün ölmüş kişileri çekip listeler.
 export default function ListeEkrani({ navigation }) {
   const [kayitlar, setKayitlar] = useState([]);
@@ -66,7 +72,10 @@ export default function ListeEkrani({ navigation }) {
             style={styles.satir}
             onPress={() => navigation.navigate('Detay', { kayit: item })}
           >
-            <Text style={styles.yil}>{item.year}</Text>
+            <View style={styles.ustSatir}>
+              <Text style={styles.yil}>{item.year}</Text>
+              <Text style={styles.yilOnce}>{kacYilOnce(item.year)}</Text>
+            </View>
             <Text style={styles.metin}>{item.text}</Text>
           </Pressable>
         )}
@@ -106,10 +115,19 @@ const styles = StyleSheet.create({
     borderBottomColor: '#ddd',
     backgroundColor: '#fff',
   },
+  ustSatir: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+  },
   yil: {
     fontSize: 16,
     fontWeight: 'bold',
     color: '#b91c1c',
+  },
+  yilOnce: {
+    fontSize: 13,
+    color: '#888',
   },
   metin: {
     fontSize: 15,
