@@ -27,7 +27,8 @@ export default function ListeEkrani({ navigation }) {
   // Ekran ilk açıldığında veriyi bir kez çek ([] = yalnızca ilk açılışta)
   useEffect(() => {
     olumleriGetir()
-      .then((veri) => setKayitlar(veri))
+      // Yıla göre yeniden eskiye sırala. [...veri] ile kopya alıyoruz, asıl dizi bozulmasın.
+      .then((veri) => setKayitlar([...veri].sort((a, b) => b.year - a.year)))
       .catch((e) => setHata(e.message))
       .finally(() => setYukleniyor(false));
   }, []);
