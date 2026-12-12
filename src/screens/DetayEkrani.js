@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { ISTEK_BASLIKLARI } from '../api/vikipedi';
+import { fotografiIndir } from '../api/vikipedi';
 import { kaydet, kayitliMi, kayittanCikar } from '../depolama/kaydedilenler';
 
 // Detay ekranı: seçilen kaydı navigasyon parametresiyle (route.params) alır.
@@ -29,20 +29,35 @@ export default function DetayEkrani({ route }) {
   // title alt çizgili gelir ("Wolfgang_Becker"); okunur hali titles.normalized'da
   const isim = sayfa?.titles?.normalized ?? sayfa?.title?.replaceAll('_', ' ') ?? kayit.text;
   const ozet = sayfa?.extract;
-  const fotograf = sayfa?.thumbnail?.source;
+  const fotografAdresi = sayfa?.thumbnail?.source;
+
+  // İndirilen fotoğraf (base64 metin) ve indirme hatası
+  const [fotograf, setFotograf] = useState(null);
+  const [fotografHatasi, setFotografHatasi] = useState(false);
+
+  // Fotoğrafı varsa ekran açılınca indir
+  useEffect(() => {
+    if (!fotografAdresi) return;
+    fotografiIndir(fotografAdresi)
+      .then(setFotograf)
+      .catch((e) => {
+        console.log('Fotoğraf hatası:', e.message);
+        setFotografHatasi(true);
+      });
+  }, [fotografAdresi]);
+
+  // Fotoğraf yoksa kutuda yazacak metin
+  let fotografYazisi = 'Fotoğraf yok';
+  if (fotografAdresi && fotografHatasi) fotografYazisi = 'Fotoğraf yüklenemedi';
+  else if (fotografAdresi) fotografYazisi = 'Yükleniyor...';
 
   return (
     <ScrollView style={styles.kapsayici} contentContainerStyle={styles.icerik}>
       {fotograf ? (
-        <Image
-          // Vikipedi fotoğrafları da User-Agent olmadan 403 döndürür
-          source={{ uri: fotograf, headers: ISTEK_BASLIKLARI }}
-          style={styles.fotograf}
-          resizeMode="cover"
-        />
+        <Image source={{ uri: fotograf }} style={styles.fotograf} resizeMode="cover" />
       ) : (
         <View style={[styles.fotograf, styles.fotografYok]}>
-          <Text style={styles.fotografYokYazi}>Fotoğraf yok</Text>
+          <Text style={styles.fotografYokYazi}>{fotografYazisi}</Text>
         </View>
       )}
 

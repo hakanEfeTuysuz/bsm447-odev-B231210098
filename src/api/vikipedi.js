@@ -23,3 +23,21 @@ export async function olumleriGetir() {
   const veri = await cevap.json();
   return veri.deaths ?? [];
 }
+
+// Fotoğrafı fetch ile (User-Agent göndererek) indirir ve base64 metne çevirir.
+// Image bileşeni Android'de bu başlığı göndermediği için Vikipedi 403 veriyordu;
+// fetch ise başlığı gönderebiliyor (liste verisi de böyle geliyor).
+export async function fotografiIndir(adres) {
+  const cevap = await fetch(adres, { headers: ISTEK_BASLIKLARI });
+  if (!cevap.ok) {
+    throw new Error(`Fotoğraf alınamadı: ${cevap.status}`);
+  }
+  const dosya = await cevap.blob();
+  // FileReader dosyayı "data:image/jpeg;base64,..." biçiminde bir metne çevirir
+  return new Promise((tamam, hata) => {
+    const okuyucu = new FileReader();
+    okuyucu.onloadend = () => tamam(okuyucu.result);
+    okuyucu.onerror = hata;
+    okuyucu.readAsDataURL(dosya);
+  });
+}
