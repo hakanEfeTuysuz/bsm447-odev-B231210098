@@ -1,10 +1,28 @@
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { ISTEK_BASLIKLARI } from '../api/vikipedi';
+import { kaydet, kayitliMi, kayittanCikar } from '../depolama/kaydedilenler';
 
 // Detay ekranı: seçilen kaydı navigasyon parametresiyle (route.params) alır.
 export default function DetayEkrani({ route }) {
   const { kayit } = route.params;
+  const [kayitli, setKayitli] = useState(false);
+
+  // Ekran açılınca bu kayıt daha önce kaydedilmiş mi diye bak
+  useEffect(() => {
+    kayitliMi(kayit).then(setKayitli);
+  }, [kayit]);
+
+  // Düğmeye basınca: kayıtlıysa çıkar, değilse kaydet
+  async function kaydetVeyaCikar() {
+    if (kayitli) {
+      await kayittanCikar(kayit);
+    } else {
+      await kaydet(kayit);
+    }
+    setKayitli(!kayitli);
+  }
 
   // Kişinin Vikipedi sayfası: pages dizisinin ilk elemanı
   const sayfa = kayit.pages?.[0];
@@ -31,6 +49,12 @@ export default function DetayEkrani({ route }) {
       <Text style={styles.isim}>{isim}</Text>
       <Text style={styles.yil}>Ölüm yılı: {kayit.year}</Text>
       <Text style={styles.kisaBilgi}>{kayit.text}</Text>
+
+      <Pressable style={styles.dugme} onPress={kaydetVeyaCikar}>
+        <Text style={styles.dugmeYazi}>
+          {kayitli ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
+        </Text>
+      </Pressable>
 
       {ozet ? <Text style={styles.ozet}>{ozet}</Text> : null}
     </ScrollView>
@@ -75,6 +99,18 @@ const styles = StyleSheet.create({
     color: '#555',
     textAlign: 'center',
     marginTop: 8,
+  },
+  dugme: {
+    marginTop: 16,
+    paddingVertical: 10,
+    paddingHorizontal: 24,
+    borderRadius: 8,
+    backgroundColor: '#1e293b',
+  },
+  dugmeYazi: {
+    color: '#fff',
+    fontSize: 15,
+    fontWeight: 'bold',
   },
   ozet: {
     fontSize: 15,
