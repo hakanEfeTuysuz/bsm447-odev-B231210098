@@ -2,8 +2,8 @@
 const TEMEL_ADRES = 'https://tr.wikipedia.org/api/rest_v1/feed/onthisday/deaths';
 
 // Vikipedi, kimliği belirsiz istekleri (Android'in varsayılanı dahil) 403 ile reddeder.
-// Bu yüzden uygulamanın adını User-Agent olarak gönderiyoruz.
-const ISTEK_BASLIKLARI = {
+// Bu yüzden uygulamanın adını User-Agent olarak gönderiyoruz (fotoğraflar için de gerekli).
+export const ISTEK_BASLIKLARI = {
   'User-Agent': 'TarihteOlumler/1.0 (BSM447 ogrenci odevi)',
 };
 
