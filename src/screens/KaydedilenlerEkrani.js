@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 
-import { kaydedilenleriGetir } from '../depolama/kaydedilenler';
+import { kaydedilenleriGetir, kayitAnahtari } from '../depolama/kaydedilenler';
 
 // Kaydedilenler ekranı: AsyncStorage'daki kayıtları gösterir.
 // Kayıtlar telefonda saklandığı için uygulama kapatılıp açılınca da yerinde durur.
@@ -29,7 +29,7 @@ export default function KaydedilenlerEkrani() {
     <FlatList
       style={styles.kapsayici}
       data={kayitlar}
-      keyExtractor={(kayit) => `${kayit.year}-${kayit.text}`}
+      keyExtractor={kayitAnahtari}
       renderItem={({ item }) => (
         <View style={styles.satir}>
           <Text style={styles.yil}>{item.year}</Text>

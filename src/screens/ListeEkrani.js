@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 
 import { olumleriGetir } from '../api/vikipedi';
+import { kayitAnahtari } from '../depolama/kaydedilenler';
 
 // Ölüm yılından bu yana geçen süreyi yazar. Örnek: 2024 → "2 yıl önce"
 function kacYilOnce(yil) {
@@ -66,7 +67,7 @@ export default function ListeEkrani({ navigation }) {
       <FlatList
         data={gorunenKayitlar}
         // Her satırın benzersiz anahtarı: yıl + metin (konu kartındaki "Anahtar")
-        keyExtractor={(kayit) => `${kayit.year}-${kayit.text}`}
+        keyExtractor={kayitAnahtari}
         keyboardShouldPersistTaps="handled"
         renderItem={({ item }) => (
           <Pressable
