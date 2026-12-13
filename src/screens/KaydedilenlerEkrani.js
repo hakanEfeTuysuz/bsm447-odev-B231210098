@@ -1,30 +1,74 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { useCallback, useState } from 'react';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
 
-// Kaydedilenler ekranı: kaydedilen kişileri gösterecek (kalıcı veri: AsyncStorage).
+import { kaydedilenleriGetir } from '../depolama/kaydedilenler';
+
+// Kaydedilenler ekranı: AsyncStorage'daki kayıtları gösterir.
+// Kayıtlar telefonda saklandığı için uygulama kapatılıp açılınca da yerinde durur.
 export default function KaydedilenlerEkrani() {
+  const [kayitlar, setKayitlar] = useState([]);
+
+  // useFocusEffect: sekmeye her gelindiğinde çalışır (useEffect gibi yalnızca ilk açılışta değil).
+  // Böylece Detay'da kaydet/çıkar yapıp dönünce liste güncel olur.
+  useFocusEffect(
+    useCallback(() => {
+      kaydedilenleriGetir().then(setKayitlar);
+    }, [])
+  );
+
+  if (kayitlar.length === 0) {
+    return (
+      <View style={styles.orta}>
+        <Text style={styles.bos}>Kaydedilen kişi yok.</Text>
+      </View>
+    );
+  }
+
   return (
-    <View style={styles.kapsayici}>
-      <Text style={styles.baslik}>Kaydedilenler</Text>
-      <Text style={styles.aciklama}>Kaydettiğin kişiler burada görünecek.</Text>
-    </View>
+    <FlatList
+      style={styles.kapsayici}
+      data={kayitlar}
+      keyExtractor={(kayit) => `${kayit.year}-${kayit.text}`}
+      renderItem={({ item }) => (
+        <View style={styles.satir}>
+          <Text style={styles.yil}>{item.year}</Text>
+          <Text style={styles.metin}>{item.text}</Text>
+        </View>
+      )}
+    />
   );
 }
 
 const styles = StyleSheet.create({
   kapsayici: {
     flex: 1,
+    backgroundColor: '#fff',
+  },
+  orta: {
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     padding: 16,
     backgroundColor: '#fff',
   },
-  baslik: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    marginBottom: 8,
-  },
-  aciklama: {
+  bos: {
     color: '#555',
-    textAlign: 'center',
+  },
+  satir: {
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#ddd',
+  },
+  yil: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#b91c1c',
+  },
+  metin: {
+    fontSize: 15,
+    color: '#333',
+    marginTop: 2,
   },
 });
