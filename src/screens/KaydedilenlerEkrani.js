@@ -1,12 +1,12 @@
 import { useCallback, useState } from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 
 import { kaydedilenleriGetir, kayitAnahtari } from '../depolama/kaydedilenler';
 
 // Kaydedilenler ekranı: AsyncStorage'daki kayıtları gösterir.
 // Kayıtlar telefonda saklandığı için uygulama kapatılıp açılınca da yerinde durur.
-export default function KaydedilenlerEkrani() {
+export default function KaydedilenlerEkrani({ navigation }) {
   const [kayitlar, setKayitlar] = useState([]);
 
   // useFocusEffect: sekmeye her gelindiğinde çalışır (useEffect gibi yalnızca ilk açılışta değil).
@@ -31,10 +31,15 @@ export default function KaydedilenlerEkrani() {
       data={kayitlar}
       keyExtractor={kayitAnahtari}
       renderItem={({ item }) => (
-        <View style={styles.satir}>
+        // Dokununca aynı Detay ekranı bu kayıtla açılır. Başka günlerin kişileri
+        // Liste'de olmadığı için onları çıkarmanın tek yolu buradan Detay'a gitmek.
+        <Pressable
+          style={styles.satir}
+          onPress={() => navigation.navigate('Detay', { kayit: item })}
+        >
           <Text style={styles.yil}>{item.year}</Text>
           <Text style={styles.metin}>{item.text}</Text>
-        </View>
+        </Pressable>
       )}
     />
   );
