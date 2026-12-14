@@ -3,6 +3,7 @@ import {
   ActivityIndicator,
   FlatList,
   Pressable,
+  RefreshControl,
   StyleSheet,
   Text,
   TextInput,
@@ -24,15 +25,31 @@ export default function ListeEkrani({ navigation }) {
   const [yukleniyor, setYukleniyor] = useState(true);
   const [hata, setHata] = useState(null);
   const [arama, setArama] = useState('');
+  const [yenileniyor, setYenileniyor] = useState(false);
+
+  // Veriyi çeker; hem ilk açılışta hem aşağı çekince yenilemede kullanılır
+  async function veriyiGetir() {
+    try {
+      const veri = await olumleriGetir();
+      // Yıla göre yeniden eskiye sırala. [...veri] ile kopya alıyoruz, asıl dizi bozulmasın.
+      setKayitlar([...veri].sort((a, b) => b.year - a.year));
+      setHata(null);
+    } catch (e) {
+      setHata(e.message);
+    }
+  }
 
   // Ekran ilk açıldığında veriyi bir kez çek ([] = yalnızca ilk açılışta)
   useEffect(() => {
-    olumleriGetir()
-      // Yıla göre yeniden eskiye sırala. [...veri] ile kopya alıyoruz, asıl dizi bozulmasın.
-      .then((veri) => setKayitlar([...veri].sort((a, b) => b.year - a.year)))
-      .catch((e) => setHata(e.message))
-      .finally(() => setYukleniyor(false));
+    veriyiGetir().finally(() => setYukleniyor(false));
   }, []);
+
+  // Ek kural 1: liste aşağı çekilince veriyi yeniden çek, bu sırada gösterge dönsün
+  async function yenile() {
+    setYenileniyor(true);
+    await veriyiGetir();
+    setYenileniyor(false);
+  }
 
   if (yukleniyor) {
     return (
@@ -69,6 +86,8 @@ export default function ListeEkrani({ navigation }) {
         // Her satırın benzersiz anahtarı: yıl + metin (konu kartındaki "Anahtar")
         keyExtractor={kayitAnahtari}
         keyboardShouldPersistTaps="handled"
+        // Aşağı çekince yenileme: refreshing göstergeyi döndürür, onRefresh çekince çalışır
+        refreshControl={<RefreshControl refreshing={yenileniyor} onRefresh={yenile} />}
         renderItem={({ item }) => (
           <Pressable
             style={styles.satir}
