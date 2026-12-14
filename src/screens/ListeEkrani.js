@@ -39,9 +39,15 @@ export default function ListeEkrani({ navigation }) {
     }
   }
 
+  // Ortada dönen göstergeyle veriyi yükler (ilk açılış ve "Tekrar dene")
+  function yukle() {
+    setYukleniyor(true);
+    veriyiGetir().finally(() => setYukleniyor(false));
+  }
+
   // Ekran ilk açıldığında veriyi bir kez çek ([] = yalnızca ilk açılışta)
   useEffect(() => {
-    veriyiGetir().finally(() => setYukleniyor(false));
+    yukle();
   }, []);
 
   // Ek kural 1: liste aşağı çekilince veriyi yeniden çek, bu sırada gösterge dönsün
@@ -63,6 +69,10 @@ export default function ListeEkrani({ navigation }) {
     return (
       <View style={styles.orta}>
         <Text style={styles.hata}>Veri alınamadı: {hata}</Text>
+        <Text style={styles.ipucu}>İnternet bağlantını kontrol edip tekrar dene.</Text>
+        <Pressable style={styles.tekrarDugmesi} onPress={yukle}>
+          <Text style={styles.tekrarYazi}>Tekrar dene</Text>
+        </Pressable>
       </View>
     );
   }
@@ -128,6 +138,23 @@ const styles = StyleSheet.create({
   hata: {
     color: '#b91c1c',
     textAlign: 'center',
+  },
+  ipucu: {
+    color: '#555',
+    textAlign: 'center',
+    marginTop: 4,
+  },
+  tekrarDugmesi: {
+    marginTop: 16,
+    paddingVertical: 10,
+    paddingHorizontal: 24,
+    borderRadius: 8,
+    backgroundColor: '#1e293b',
+  },
+  tekrarYazi: {
+    color: '#fff',
+    fontSize: 15,
+    fontWeight: 'bold',
   },
   satir: {
     paddingVertical: 12,
