@@ -24,6 +24,12 @@
     "plugins": [
       "expo-font",
       "expo-status-bar"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "97347439-5109-4bde-8309-199a35568f70"
+      }
+    },
+    "owner": "hetman03"
   }
 }
