@@ -16,13 +16,15 @@ BSM447 Mobil Uygulama Geliştirme · Dönem Ödevi (2026–2027 Güz)
 
 - **APK:** https://expo.dev/artifacts/eas/_xR-BvKTGsolrv0Rd23zJjDeT7ea81UQPBU4yUaHt4U.apk
   (`eas build -p android --profile preview`)
-- **Ekran kaydı (en fazla 1 dk):** _eklenecek_
+- **Ekran kaydı (59 sn):** https://github.com/hakanEfeTuysuz/bsm447-odev-B231210098/blob/main/ekran-goruntuleri/video.mp4
+  Videoda sırasıyla: aşağı çekince yenileme, arama, Detay ve Kaydet, Kaydedilenler, uygulamayı kapatıp açınca kayıtların durması.
+  Uygulama kapatılırken arka plandaki başka bir uygulama görünmesin diye o an bulanıklaştırıldı.
 
 ## Ekran görüntüleri
 
 | Liste | Detay | Kaydedilenler |
 |---|---|---|
-| _eklenecek_ | _eklenecek_ | _eklenecek_ |
+| <img src="ekran-goruntuleri/liste.jpg" width="240" alt="Liste ekranı"> | <img src="ekran-goruntuleri/detay.jpg" width="240" alt="Detay ekranı"> | <img src="ekran-goruntuleri/kaydedilenler.jpg" width="240" alt="Kaydedilenler ekranı"> |
 
 ## Uygulama ne yapıyor?
 
