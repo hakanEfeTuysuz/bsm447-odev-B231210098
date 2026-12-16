@@ -9,9 +9,11 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
 import { olumleriGetir } from '../api/vikipedi';
 import { kayitAnahtari } from '../depolama/kaydedilenler';
+import { renkler } from '../tema';
 
 // Ölüm yılından bu yana geçen süreyi yazar. Örnek: 2024 → "2 yıl önce"
 function kacYilOnce(yil) {
@@ -60,7 +62,7 @@ export default function ListeEkrani({ navigation }) {
   if (yukleniyor) {
     return (
       <View style={styles.orta}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color={renkler.kirmizi} />
       </View>
     );
   }
@@ -85,19 +87,31 @@ export default function ListeEkrani({ navigation }) {
 
   return (
     <View style={styles.kapsayici}>
-      <TextInput
-        style={styles.aramaKutusu}
-        placeholder="Ara (isim, meslek, yıl...)"
-        value={arama}
-        onChangeText={setArama}
-      />
+      {/* Arama kutusu: solda büyüteç simgesi, sağında yazı alanı */}
+      <View style={styles.aramaKutusu}>
+        <Ionicons name="search" size={18} color={renkler.soluk} />
+        <TextInput
+          style={styles.aramaYazi}
+          placeholder="Ara (isim, meslek, yıl...)"
+          placeholderTextColor={renkler.soluk}
+          value={arama}
+          onChangeText={setArama}
+        />
+      </View>
       <FlatList
         data={gorunenKayitlar}
         // Her satırın benzersiz anahtarı: yıl + metin (konu kartındaki "Anahtar")
         keyExtractor={kayitAnahtari}
         keyboardShouldPersistTaps="handled"
         // Aşağı çekince yenileme: refreshing göstergeyi döndürür, onRefresh çekince çalışır
-        refreshControl={<RefreshControl refreshing={yenileniyor} onRefresh={yenile} />}
+        refreshControl={
+          <RefreshControl
+            refreshing={yenileniyor}
+            onRefresh={yenile}
+            colors={[renkler.kirmizi]} // Android'de dönen göstergenin rengi
+            tintColor={renkler.kirmizi} // iOS'ta dönen göstergenin rengi
+          />
+        }
         renderItem={({ item }) => (
           <Pressable
             style={styles.satir}
@@ -121,13 +135,21 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
   },
   aramaKutusu: {
+    flexDirection: 'row',
+    alignItems: 'center',
     margin: 12,
     paddingHorizontal: 12,
-    paddingVertical: 8,
     borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 8,
+    borderColor: renkler.cizgi,
+    borderRadius: 24,
+    backgroundColor: renkler.kart,
+  },
+  aramaYazi: {
+    flex: 1,
+    marginLeft: 8,
+    paddingVertical: 10,
     fontSize: 15,
+    color: renkler.yazi,
   },
   orta: {
     flex: 1,
@@ -136,7 +158,7 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   hata: {
-    color: '#b91c1c',
+    color: renkler.kirmizi,
     textAlign: 'center',
   },
   ipucu: {
@@ -149,7 +171,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 24,
     borderRadius: 8,
-    backgroundColor: '#1e293b',
+    backgroundColor: renkler.lacivert,
   },
   tekrarYazi: {
     color: '#fff',

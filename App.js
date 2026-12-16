@@ -7,15 +7,27 @@ import { Ionicons } from '@expo/vector-icons';
 import ListeEkrani from './src/screens/ListeEkrani';
 import DetayEkrani from './src/screens/DetayEkrani';
 import KaydedilenlerEkrani from './src/screens/KaydedilenlerEkrani';
+import { renkler } from './src/tema';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
+
+// Üst başlık çubuğu her ekranda aynı görünsün: lacivert zemin, beyaz yazı
+const baslikAyarlari = {
+  headerStyle: { backgroundColor: renkler.lacivert },
+  headerTintColor: '#fff',
+  headerTitleStyle: { fontWeight: 'bold' },
+};
 
 // Alt sekmeler: Liste ve Kaydedilenler
 function Sekmeler() {
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
+        ...baslikAyarlari,
+        // Seçili sekme kırmızı, diğeri gri görünür
+        tabBarActiveTintColor: renkler.kirmizi,
+        tabBarInactiveTintColor: renkler.soluk,
         tabBarIcon: ({ color, size }) => (
           <Ionicons
             name={route.name === 'Liste' ? 'list' : 'bookmark'}
@@ -39,7 +51,7 @@ function Sekmeler() {
 export default function App() {
   return (
     <NavigationContainer>
-      <Stack.Navigator>
+      <Stack.Navigator screenOptions={baslikAyarlari}>
         <Stack.Screen
           name="Sekmeler"
           component={Sekmeler}
@@ -47,7 +59,8 @@ export default function App() {
         />
         <Stack.Screen name="Detay" component={DetayEkrani} />
       </Stack.Navigator>
-      <StatusBar style="auto" />
+      {/* Başlık koyu olduğu için saat, pil gibi simgeler açık renk */}
+      <StatusBar style="light" />
     </NavigationContainer>
   );
 }
