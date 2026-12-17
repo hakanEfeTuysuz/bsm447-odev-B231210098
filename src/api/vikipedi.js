@@ -16,7 +16,14 @@ export function adresiUret(tarih = new Date()) {
 
 // Bugün ölmüş kişilerin listesini getirir.
 export async function olumleriGetir() {
-  const cevap = await fetch(adresiUret(), { headers: ISTEK_BASLIKLARI });
+  let cevap;
+  try {
+    cevap = await fetch(adresiUret(), { headers: ISTEK_BASLIKLARI });
+  } catch {
+    // fetch, sunucuya hiç ulaşamazsa (internet yok) hata fırlatır. Telefonun ham
+    // hata metni ("java.net.UnknownHostException...") yerine anlaşılır bir mesaj veriyoruz.
+    throw new Error('İnternet bağlantısı yok');
+  }
   if (!cevap.ok) {
     throw new Error(`Sunucu hatası: ${cevap.status}`);
   }

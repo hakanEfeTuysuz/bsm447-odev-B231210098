@@ -70,7 +70,8 @@ export default function ListeEkrani({ navigation }) {
   if (hata) {
     return (
       <View style={styles.orta}>
-        <Text style={styles.hata}>Veri alınamadı: {hata}</Text>
+        <Ionicons name="cloud-offline-outline" size={48} color={renkler.soluk} />
+        <Text style={styles.hata}>{hata}</Text>
         <Text style={styles.ipucu}>İnternet bağlantını kontrol edip tekrar dene.</Text>
         <Pressable style={styles.tekrarDugmesi} onPress={yukle}>
           <Text style={styles.tekrarYazi}>Tekrar dene</Text>
@@ -103,6 +104,8 @@ export default function ListeEkrani({ navigation }) {
         // Her satırın benzersiz anahtarı: yıl + metin (konu kartındaki "Anahtar")
         keyExtractor={kayitAnahtari}
         keyboardShouldPersistTaps="handled"
+        // Arama hiçbir kayıtla eşleşmezse boş ekran yerine bu yazı görünür
+        ListEmptyComponent={<Text style={styles.sonucYok}>Sonuç bulunamadı</Text>}
         // Aşağı çekince yenileme: refreshing göstergeyi döndürür, onRefresh çekince çalışır
         refreshControl={
           <RefreshControl
@@ -158,8 +161,16 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   hata: {
-    color: renkler.kirmizi,
+    fontSize: 17,
+    fontWeight: 'bold',
+    color: renkler.yazi,
     textAlign: 'center',
+    marginTop: 12,
+  },
+  sonucYok: {
+    color: renkler.soluk,
+    textAlign: 'center',
+    marginTop: 32,
   },
   ipucu: {
     color: '#555',
