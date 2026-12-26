@@ -7,6 +7,7 @@ import { Ionicons } from '@expo/vector-icons';
 import ListeEkrani from './src/screens/ListeEkrani';
 import DetayEkrani from './src/screens/DetayEkrani';
 import KaydedilenlerEkrani from './src/screens/KaydedilenlerEkrani';
+import HakkindaEkrani from './src/screens/HakkindaEkrani';
 import { renkler } from './src/tema';
 
 const Stack = createNativeStackNavigator();
@@ -43,6 +44,11 @@ function Sekmeler() {
         options={{ title: 'Tarihte Ölümler', tabBarLabel: 'Liste' }}
       />
       <Tab.Screen name="Kaydedilenler" component={KaydedilenlerEkrani} />
+      <Tab.Screen
+        name="Hakkında"
+        component={HakkindaEkrani}
+        options={{ tabBarIcon: ({ color, size }) => <Ionicons name="person" size={size} color={color} /> }}
+      />
     </Tab.Navigator>
   );
 }
