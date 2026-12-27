@@ -15,7 +15,7 @@ BSM447 Mobil Uygulama Geliştirme · Dönem Ödevi (2026–2027 Güz)
 ## APK ve video
 
 - **APK:** https://expo.dev/artifacts/eas/_xR-BvKTGsolrv0Rd23zJjDeT7ea81UQPBU4yUaHt4U.apk
-  (`eas build -p android --profile preview`). 14 Aralık'ta üretildi; Hakkında ekranı ve son görünüm değişiklikleri bu APK'da yok, kaynak kodda var.
+  (`eas build -p android --profile preview`). 14 Aralık'ta üretildi; Hakkında ekranı, Paylaş düğmesi ve son görünüm değişiklikleri bu APK'da yok, kaynak kodda var.
 - **Ekran kaydı (59 sn):** https://github.com/hakanEfeTuysuz/bsm447-odev-B231210098/blob/main/ekran-goruntuleri/video.mp4
   Videoda sırasıyla: aşağı çekince yenileme, arama, Detay ve Kaydet, Kaydedilenler, uygulamayı kapatıp açınca kayıtların durması.
   Uygulama kapatılırken arka plandaki başka bir uygulama görünmesin diye o an bulanıklaştırıldı.
@@ -37,9 +37,9 @@ Türkçe Vikipedi'den **bugünün tarihinde ölmüş kişileri** listeler.
 | Ekran | Gösterilenler |
 |---|---|
 | **Liste** | `year`, `text`, "x yıl önce" bilgisi, arama kutusu. Liste yıla göre yeniden eskiye sıralı. |
-| **Detay** | `pages[0]` → `title` (isim), `extract` (özet), `thumbnail.source` (fotoğraf), "Kaydet / Kaydedilenlerden çıkar" düğmesi |
+| **Detay** | `pages[0]` → `title` (isim), `extract` (özet), `thumbnail.source` (fotoğraf), "Kaydet / Kaydedilenlerden çıkar" düğmesi, "Paylaş" düğmesi (isim, yıl, kısa bilgi ve Vikipedi bağlantısı) |
 | **Kaydedilenler** | Kaydedilen kişiler. Uygulama kapatılıp açılınca da yerinde durur; dokununca Detay açılır. |
-| **Hakkında** | Ad soyad, öğrenci numarası ve sürüm. |
+| **Hakkında** | Ad soyad, öğrenci numarası ve sürüm (`app.json`'dan okunur). |
 
 **Düzen:** Liste, Kaydedilenler ve Hakkında alt sekmelerde (Bottom Tab Navigator). Detay bunların üstünde açılır (Stack Navigator) ve kaydı `route.params` ile alır.
 
@@ -80,7 +80,7 @@ App.js                          Navigasyon (Bottom Tab + Stack)
 src/api/vikipedi.js             Adres üretimi, veri ve fotoğraf indirme
 src/depolama/kaydedilenler.js   AsyncStorage ile kaydet / çıkar / getir
 src/screens/ListeEkrani.js      Liste, arama, sıralama, aşağı çekince yenileme
-src/screens/DetayEkrani.js      Detay ve Kaydet düğmesi
+src/screens/DetayEkrani.js      Detay, Kaydet ve Paylaş düğmeleri
 src/screens/KaydedilenlerEkrani.js  Kaydedilen kişiler
 src/screens/HakkindaEkrani.js   Ad soyad, numara ve sürüm
 src/tema.js                     Ortak renkler

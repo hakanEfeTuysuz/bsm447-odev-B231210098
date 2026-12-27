@@ -2,7 +2,7 @@
   "expo": {
     "name": "Tarihte Ölümler",
     "slug": "bsm447-odev-B231210098",
-    "version": "1.0.0",
+    "version": "0.0.3",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",

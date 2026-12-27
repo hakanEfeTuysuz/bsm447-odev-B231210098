@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
 import { fotografiIndir } from '../api/vikipedi';
 import { kaydet, kayitliMi, kayittanCikar } from '../depolama/kaydedilenler';
+import { renkler } from '../tema';
 
 // Detay ekranı: seçilen kaydı navigasyon parametresiyle (route.params) alır.
 export default function DetayEkrani({ route }) {
@@ -30,6 +32,14 @@ export default function DetayEkrani({ route }) {
   const isim = sayfa?.titles?.normalized ?? sayfa?.title?.replaceAll('_', ' ') ?? kayit.text;
   const ozet = sayfa?.extract;
   const fotografAdresi = sayfa?.thumbnail?.source;
+  const vikipediAdresi = sayfa?.content_urls?.mobile?.page;
+
+  // Telefonun paylaşma menüsünü açar: isim, ölüm yılı, kısa bilgi ve Vikipedi bağlantısı
+  function paylas() {
+    const satirlar = [`${isim} (ölümü: ${kayit.year})`, kayit.text, vikipediAdresi];
+    // filter(Boolean): bağlantı yoksa boş satır bırakma
+    Share.share({ message: satirlar.filter(Boolean).join('\n') });
+  }
 
   // İndirilen fotoğraf (base64 metin) ve indirme hatası
   const [fotograf, setFotograf] = useState(null);
@@ -69,6 +79,11 @@ export default function DetayEkrani({ route }) {
         <Text style={styles.dugmeYazi}>
           {kayitli ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
         </Text>
+      </Pressable>
+
+      <Pressable style={styles.paylasDugmesi} onPress={paylas}>
+        <Ionicons name="share-social-outline" size={18} color={renkler.lacivert} />
+        <Text style={styles.paylasYazi}>Paylaş</Text>
       </Pressable>
 
       {ozet ? <Text style={styles.ozet}>{ozet}</Text> : null}
@@ -126,6 +141,22 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 15,
     fontWeight: 'bold',
+  },
+  paylasDugmesi: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 10,
+    paddingVertical: 9,
+    paddingHorizontal: 24,
+    borderWidth: 1,
+    borderColor: renkler.lacivert,
+    borderRadius: 8,
+  },
+  paylasYazi: {
+    marginLeft: 6,
+    fontSize: 15,
+    fontWeight: 'bold',
+    color: renkler.lacivert,
   },
   ozet: {
     fontSize: 15,
